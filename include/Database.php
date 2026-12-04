@@ -191,7 +191,7 @@ class Database{
         //print "<br>SELECT $fields FROM $tableName WHERE  ".$cond." ".$orderBy." ".$limit;
         try{
             $stmt = $this->pdo->prepare("SELECT $fields FROM $tableName WHERE  ".$cond." ".$orderBy." ".$limit);
-            print "SELECT $fields FROM $tableName WHERE  ".$cond." ".$orderBy." " ;
+            //print "SELECT $fields FROM $tableName WHERE  ".$cond." ".$orderBy." " ;
             $stmt->execute();
             $rows = $stmt->fetch(PDO::FETCH_ASSOC);
             return $rows;

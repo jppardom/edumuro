@@ -4,8 +4,8 @@
     if (!isset($_SESSION['usuario'])) {
       header('Location: ingreso_usuarios.php');
     }
-      require_once("../db.php");
-      include_once('../config.php');
+      require_once("db.php");
+      include_once('config.php');
 
  /* $id=$_REQUEST["id"];
   $asistencia = $pdo->prepare('SELECT * FROM  asistencia where id='.$id.';');

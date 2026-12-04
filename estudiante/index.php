@@ -110,6 +110,11 @@ require_once('cusuario.php');
                     <div class="col-lg-4">
                         <div class="features-icons-item mx-auto mb-5 mb-lg-0 mb-lg-3">
                             <div class="features-icons-icon d-flex"></div>
+                            <h3>Evaluación docente</h3>
+                            <p class="lead mb-0">Instrumento para realizar la eteroevaluación</p>
+                            <a href="#" >
+                            Heteroevaluación
+                            </a>
 
                         </div>
                     </div>
