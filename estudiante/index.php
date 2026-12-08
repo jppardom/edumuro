@@ -109,11 +109,11 @@ require_once('cusuario.php');
                     </div>
                     <div class="col-lg-4">
                         <div class="features-icons-item mx-auto mb-5 mb-lg-0 mb-lg-3">
-                            <div class="features-icons-icon d-flex"></div>
-                            <h3>Evaluación docente</h3>
-                            <p class="lead mb-0">Instrumento para realizar la eteroevaluación</p>
-                            <a href="#" >
-                            Heteroevaluación
+                            <div class="features-icons-icon d-flex"><i class="bi-window m-auto text-primary"></i></div>
+                            <h3>Gamificación</h3>
+                            <p class="lead mb-0">Herramientas digitales para la evaluación</p>
+                            <a href="muro-estdiante-asignaturas.php?id_estudiante=<?php echo $_REQUEST['id_estudiante']; ?>" >
+                            Gamificación
                             </a>
 
                         </div>
