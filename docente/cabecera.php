@@ -1,9 +1,10 @@
 <?php
-//require_once('cusuario.php');
+$baseDocente = $baseDocente ?? '';
+$notificacionesSoloLectura = $notificacionesSoloLectura ?? false;
 ?>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <a class="navbar-brand" href="add-asignaturas-docente.php?id_docente=<?php echo $_SESSION['usuario']->getId(); ?>">
-    <img src="../assets/images/itsms.png" width="35" height="35" alt="">
+  <a class="navbar-brand" href="<?= htmlspecialchars($baseDocente, ENT_QUOTES, "UTF-8") ?>add-asignaturas-docente.php?id_docente=<?php echo $_SESSION['usuario']->getId(); ?>">
+    <img src="<?= htmlspecialchars($baseDocente, ENT_QUOTES, "UTF-8") ?>../assets/images/itsms.png" width="35" height="35" alt="">
   </a>
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
@@ -12,7 +13,7 @@
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
     <ul class="navbar-nav mr-auto">
       <li class="nav-item active">
-        <a class="nav-link" href="add-asignaturas-docente.php?id_docente=<?php echo $_SESSION['usuario']->getId(); ?>"><i class="fas fa-home"></i> Inicio <span class="sr-only">(current)</span></a>
+        <a class="nav-link" href="<?= htmlspecialchars($baseDocente, ENT_QUOTES, "UTF-8") ?>add-asignaturas-docente.php?id_docente=<?php echo $_SESSION['usuario']->getId(); ?>"><i class="fas fa-home"></i> Inicio <span class="sr-only">(current)</span></a>
       </li>
 
       <li class="nav-item dropdown">
@@ -25,9 +26,13 @@
           <a class="dropdown-item" href="#">Supletorios</a>
           <?php
 
+          if (isset($pdo) && !$notificacionesSoloLectura) {
           $administrador = $pdo->prepare("SELECT * FROM especialidad WHERE id_docente=" . $_SESSION['usuario']->getId() . ";");
           $administrador->execute();
           $data_admin = $administrador->fetchAll(PDO::FETCH_OBJ);
+          } else {
+            $data_admin = [];
+          }
           foreach ($data_admin as $admin) { ?>
 
             <a class="dropdown-item" href="#"></a> </a>
@@ -40,7 +45,7 @@
           <i class="fas fa-book-open"></i> Asistencia</a>
         <div class="dropdown-menu" aria-labelledby="navbarDropdown">
           <a class="dropdown-item" href="#">Distributivo docente</a>
-          <a class="dropdown-item" href="add-listado.php">Lista de estudiantes</a>
+          <a class="dropdown-item" href="<?= htmlspecialchars($baseDocente, ENT_QUOTES, "UTF-8") ?>add-listado.php">Lista de estudiantes</a>
         </div>
       </li>
 
@@ -79,7 +84,7 @@
         </a>
         <div class="dropdown-menu" aria-labelledby="navbarDropdown">
           <a class="dropdown-item" href="#">Evaluaciones</a>
-          <a class="dropdown-item" href="muro-docentes-asignaturas.php?id_docente=<?php echo $_SESSION['usuario']->getId();?>">Muros</a>
+          <a class="dropdown-item" href="<?= htmlspecialchars($baseDocente, ENT_QUOTES, "UTF-8") ?>edumuro/docentes-asignaturas.php?id_docente=<?php echo $_SESSION['usuario']->getId();?>">Muros</a>
         </div>
       </li>
       <li class="nav-item dropdown">
@@ -96,6 +101,32 @@
       </li>
     </ul>
     <ul class="navbar-nav ml-auto nav-flex-icons">
+      <?php if ($notificacionesSoloLectura): ?>
+        <?php
+        $avisos = [];
+        if (isset($pdo)) {
+          try {
+            $consultaAvisos = $pdo->prepare('SELECT descripcion FROM notificaciones WHERE id_usuario = ? AND estado = 1 ORDER BY id DESC');
+            $consultaAvisos->execute([$_SESSION['usuario']->getId()]);
+            $avisos = $consultaAvisos->fetchAll(PDO::FETCH_COLUMN);
+          } catch (PDOException $errorAvisos) {
+            error_log('EduMuro: ' . $errorAvisos->getMessage());
+          }
+        }
+        ?>
+        <li class="nav-item dropdown edumuro-notificaciones">
+          <a class="nav-link" data-toggle="dropdown" href="#" aria-label="Notificaciones" aria-expanded="false">
+            <i class="far fa-bell" aria-hidden="true"></i>
+            <?php if ($avisos): ?><span class="badge badge-danger"><?= count($avisos) ?></span><?php endif; ?>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right">
+            <?php if (!$avisos): ?><span class="dropdown-item-text">Sin notificaciones disponibles</span><?php endif; ?>
+            <?php foreach ($avisos as $aviso): ?>
+              <span class="dropdown-item-text"><?= htmlspecialchars((string) $aviso, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
+            <?php endforeach; ?>
+          </div>
+        </li>
+      <?php else: ?>
       <a class="nav-link" data-toggle="dropdown" href="#">
         <i class="far fa-bell"></i>
         <?php
@@ -171,24 +202,26 @@
         }
       ?>
 
+      <?php endif; ?>
     </ul>
 
     <ul class="navbar-nav ml-auto nav-flex-icons">
       <a class="nav-link " href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        <span></span><i class="fas fa-user"></i> <?php echo $_SESSION['usuario']->getNombre(); ?><span class="icon-ellipsis-vert">
+        <span></span><i class="fas fa-user"></i> <?php echo htmlspecialchars((string) $_SESSION['usuario']->getNombre(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?><span class="icon-ellipsis-vert">
       </a>
       </li>
-      <a onClick="return confirm('¿ Seguro que quiere cerrar seciòn ?');" href="controller_login.php?accion=CERRARCESION" class="btn btn-danger"><span class="icon-off"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</span></a>
+      <a onClick="return confirm('¿ Seguro que quiere cerrar seciòn ?');" href="<?= htmlspecialchars($baseDocente, ENT_QUOTES, "UTF-8") ?>controller_login.php?accion=CERRARCESION" class="btn btn-danger"><span class="icon-off"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</span></a>
 
     </ul>
 
   </div>
 </nav>
+<?php if (!$notificacionesSoloLectura): ?>
 <script>
   function notificiones() {
     // Código de la función aquí
     var id_docente = $('#docente').val();
-    var listaElementos = <?php echo json_encode($update_notificaciones); ?>;
+    var listaElementos = <?php echo json_encode($update_notificaciones ?? []); ?>;
     $.ajax({
       url: "notificaciones.php",
       type: "POST",
@@ -204,3 +237,4 @@
 
   }
 </script>
+<?php endif; ?>

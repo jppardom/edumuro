@@ -1,0 +1,145 @@
+EDUMURO — VISTAS DOCENTES PARA XAMPP
+
+1. Instalación
+   Cada pantalla docente tiene su propio archivo PHP.
+   La raíz del ZIP corresponde a C:\xampp\htdocs\muro. Conserva una copia
+   de docente\cabecera.php, docente\muro\docentes-asignaturas.php y
+   docente\muro\muro.php antes
+   de sustituirlos. El resto del sistema proporciona docente\usuario.php,
+   docente\db.php, el inicio de sesión y el menú.
+   Inicia Apache y MariaDB en XAMPP. Usa las bases smistms y edumuro
+   instaladas. El ZIP contiene solamente las vistas, recursos y esta guía.
+   Bootstrap 4.6.2 se carga desde un CDN.
+
+2. Abrir las pantallas
+   Inicia sesión en http://localhost/muro/docente/ingreso_usuarios.php
+   con una cuenta docente de la base de prueba. Elige Muros en el menú
+   docente o abre http://localhost/muro/docente/muro/docentes-asignaturas.php.
+   Elige una asignatura, pulsa Ver muros y abre un muro existente.
+   Desde allí puedes abrir las demás vistas sin perder el contexto.
+   Los formularios permiten revisar su presentación. Sus botones de
+   escritura están deshabilitados y los archivos adjuntos se listan
+   por nombre y tamaño.
+
+3. Enlazar la vista original
+   Agrega dpa.id AS asignacion_id a la lista SELECT del distributivo.
+   Conserva los JOIN de asignatura, periodo y especialidad. Filtra
+   dpa.id_docente por el usuario de sesión y pc.activo = 'ACTIVO'.
+   Sustituye el enlace que enviaba id_asignatura e id_docente por:
+
+   <a href="muro.php?asignacion_id=<?= (int) $row['asignacion_id'] ?>">Ver muros</a>
+
+   Una misma asignatura puede tener distintos grupos y periodos.
+   El ID anterior es la PK de docente_periodo_asignatura y la FK usada
+   por edumuro.muros.asignacion_id. Cada enlace interior conserva
+   asignacion_id y muro_id. Una edición añade publicacion_id.
+
+4. Sesión y conexión
+   controller_login.php ya guarda un objeto Usuario en
+   $_SESSION['usuario']. Se verificó getTipo() == 'DOCENTE' y getId()
+   como ID del docente. No se necesitan claves de sesión adicionales.
+   Las vistas reutilizan la clase original, la sesión y el PDO de
+   docente\db.php. La redirección de la nueva vista apunta al inicio
+   de sesión original. Las vistas comprueban titularidad en cada
+   navegación con la asignación activa y el docente del muro.
+   Las vistas incluyen docente\cabecera.php y docente\muro-footer.php.
+   La cabecera ajusta sus enlaces a la ruta anidada y muestra avisos
+   en modo de lectura dentro de EduMuro.
+   MariaDB consulta edumuro desde el PDO de smistms. La cuenta de
+   docente\db.php requiere lectura en ambas bases. El esquema implantado
+   usa publicaciones.autor_estudiante_id y evaluaciones_integrales.
+   Se verificó contra la base edumuro local, que ya tiene 10 muros y 90
+   publicaciones. Si el entorno de otro estudiante no tiene esas dos
+   bases, debe usar la misma copia de prueba proporcionada por el curso.
+
+5. Reparto del desarrollo
+   1. Muros — muro.php y muro-formulario.php. Programar alta, edición,
+      configuración y eliminación lógica. Validar asignación y docente.
+   2. Columnas — ver-muro.php y columnas.php. Programar alta, edición,
+      orden y eliminación. Comprobar las publicaciones asociadas.
+   3. Publicaciones — publicacion-formulario.php. Programar guardado y
+      validar contenido, enlaces y archivos multimedia.
+   4. Interacciones — ver-muro.php, en la tarjeta de publicación. Programar comentarios y
+      reacciones, validar participantes y aplicar los permisos del muro.
+   5. Rúbrica — rubrica.php. Programar criterios, orden y puntajes máximos.
+   6. Evaluación y resultados — evaluacion.php y resultados.php.
+      Programar calificación integral, detalle por criterio y seguimiento.
+      La lista parte de la matrícula por asignatura, periodo académico,
+      especialidad, ciclo y paralelo. Un puntaje ausente se muestra como
+      «—». El conteo incluye las publicaciones registradas, según el muro.
+
+6. Pruebas manuales reproducibles
+   a. Abre el distributivo sin sesión. Debe redirigir al acceso docente.
+   b. Inicia sesión como docente de prueba. Confirma asignaturas, ciclo
+      y paralelos. Cambia id_docente en la URL. El resultado debe seguir
+      mostrando únicamente las asignaciones de la sesión.
+   c. Abre una asignación con muros. Verifica que la URL contenga
+      asignacion_id y que la lista coincida con MariaDB. Abre un muro y
+      recorre las entradas de su navegación.
+   d. Cambia asignacion_id por uno ajeno, o muro_id por uno de otra
+      asignación. Espera HTTP 404. Cambia asignacion_id por texto y espera
+      HTTP 400. Una publicación de otro muro también debe dar HTTP 404.
+   e. Compara rúbrica, comentarios, reacciones y calificación contra las
+      filas del mismo muro. Confirma que la lista de resultados solo
+      incluya matrículas vigentes del paralelo.
+   f. Abre Crear muro y Editar publicación. Los campos se pueden revisar
+      y los botones muestran su estado demostrativo. Recarga para
+      comprobar que escribir en los campos no guarda cambios.
+   g. Comprueba los estados vacíos y que las tarjetas sigan siendo
+      legibles en pantalla estrecha.
+
+7. Editor de publicaciones
+   Desde el tablero, pulsa + Publicar aquí en la columna elegida.
+   El editor se abre como modal sobre el mismo muro y preselecciona
+   la columna elegida. El enlace directo del editor conserva
+   asignacion_id, muro_id y columna_id y valida la columna.
+   Los botones Imagen, Archivo / PDF, Video y Enlace muestran campos
+   locales de demostración. El límite de 5 MB es una referencia para
+   la implementación del estudiante. Publicar permanece deshabilitado.
+   Verifica que cerrar el editor vuelve al mismo muro y que un
+   columna_id ajeno devuelve HTTP 404.
+
+8. Vista de columnas e interacciones
+   Columnas muestra las secciones existentes, su posición y el total
+   de publicaciones. Crear columna y Editar columna abren el formulario
+   demostrativo de nombre y posición. Guardar está deshabilitado.
+   Para publicar, usa + Publicar aquí en el tablero. Allí se ven los conteos de reacciones
+   y comentarios. Pulsa el icono de comentario para leerlos. Los conteos
+   y comentarios se consultan por publicación y se muestran en solo lectura.
+   Cuando el muro permite comentarios, cada tarjeta incluye una vista previa local para practicar. No escribe en MariaDB.
+
+9. Rúbrica, Evaluación y Resultados
+   Rúbrica muestra criterios con puntaje máximo y posición. Añadir y
+   Editar abren el formulario de demostración. Eliminar abre una
+   confirmación sin ejecutar cambios. Columnas y publicaciones también
+   ofrecen estas acciones para la práctica.
+   En Evaluación selecciona un estudiante y pulsa Ver. Puedes revisar
+   los puntajes por criterio, probar el cálculo del total y escribir
+   retroalimentación. Las evaluaciones guardadas se agrupan por registro.
+   Resultados resume estudiantes con o sin puntaje y enlaza a Evaluación.
+
+10. Archivos para abrir en el editor
+    Carpeta: C:\xampp\htdocs\muro\docente\muro
+    1. Muros: muro-formulario.php y muro.php.
+    2. Columnas: columnas.php.
+    3. Publicaciones: publicacion-formulario.php para edición y
+       ver-muro.php para el modal de nueva publicación y las tarjetas.
+    4. Interacciones: ver-muro.php, busca «Comentarios y reacciones».
+    5. Rúbrica: rubrica.php.
+    6. Evaluación: evaluacion.php. Resultados: resultados.php.
+
+    Las consultas y la vista de cada pantalla están en el archivo
+    indicado. Los controles que llevan JavaScript lo incluyen al final.
+    Busca «Implementa aquí» en el archivo para ubicar el punto de entrada
+    de las operaciones del módulo. Para estilos usa assets/css/edumuro.css.
+    Los archivos edumuro-comun.php, edumuro-contexto.php,
+    conexion-edumuro.php, edumuro-inicio.php y edumuro-fin.php
+    reutilizan sesión, permisos, conexión y estructura de página.
+
+
+11. Periodo académico activo
+    El distributivo toma las asignaciones cuyo periodo está ACTIVO en
+    smistms.periodo_academico. El listado y el acceso directo a un muro
+    exigen que edumuro.muros.id_periodoac coincida con el de la asignación
+    activa. Al programar el alta, guarda ese ID a partir de la asignación
+    validada en el servidor. El ID se consulta en cada solicitud.
