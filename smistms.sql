@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 30-11-2026 a las 16:58:26
--- Versión del servidor: 10.4.32-MariaDB
--- Versión de PHP: 8.2.12
+-- Tiempo de generación: 11-12-2026 a las 03:40:45
+-- Versión del servidor: 10.11.19-MariaDB
+-- Versión de PHP: 8.5.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -219,6 +219,52 @@ INSERT INTO `asignatura` (`id_asignatura`, `prerequisito`, `id_periodo`, `id_esp
 (284, 0, 2, 15, 'Antropología Teológica', 3, '54', '3', 58.34, '112-AP', '2026-03-24 19:01:49'),
 (285, 0, 2, 15, 'Pastoral Misionera y Evangelización', 3, '54', '3', 58.34, '113-AP', '2026-03-24 19:02:28'),
 (286, 0, 2, 15, 'PPP Servicio comunitario', 3, '48', '1', 0.00, '107-3AP', '2026-03-24 19:04:44');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `cantones`
+--
+
+CREATE TABLE `cantones` (
+  `id_canton` int(11) NOT NULL,
+  `canton` varchar(50) NOT NULL,
+  `id_provincia` int(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `cantones`
+--
+
+INSERT INTO `cantones` (`id_canton`, `canton`, `id_provincia`) VALUES
+(1, 'CALVAS', 1),
+(2, 'CATAMAYO', 1),
+(3, 'CELICA', 1),
+(4, 'CHAGUARPAMBA', 1),
+(5, 'ESPÍNDOLA', 1),
+(6, 'GONZANAMÁ', 1),
+(7, 'LOJA', 1),
+(8, 'MACARÁ', 1),
+(9, 'OLMEDO', 1),
+(10, 'PALTAS', 1),
+(11, 'PINDAL', 1),
+(12, 'PUYANGO', 1),
+(13, 'QUILANGA', 1),
+(14, 'SARAGURO', 1),
+(15, 'SOZORANGA', 1),
+(16, 'ZAPOTILLO', 1),
+(20, 'Daule', 9),
+(21, 'YANZAZA', 24),
+(22, 'Orellana', 26),
+(23, 'QUITO', 17),
+(24, 'Palanda', 24),
+(25, 'Cuenca', 10),
+(26, 'SACHA', 21),
+(27, 'COCA', 21),
+(28, 'Sin cantón', 27),
+(29, 'GUAYAQUIL', 7),
+(30, 'Machala', 9),
+(31, 'Sigsig', 10);
 
 -- --------------------------------------------------------
 
@@ -3116,6 +3162,40 @@ INSERT INTO `estudiante` (`id_estudiante`, `nombre_1`, `nombre_2`, `apellido_1`,
 (1499, 'TOMAS', 'LEONARDO', 'LARA', 'SILVA', 'Hombre', 'Cédula', '9900001499', '$2y$10$oDk8kMGiT2uhAwtluG.PUe92o./1MdRle1QaNVBbR8/aVy/SzfMvi', '2006-04-12', 0, 0, 0, 'Direccion de prueba', '', '', 'estudiante1499@example.invalid', 'estudiante1499@marianosamiego.edu.ec', '', '', '', '', '', '2026-01-01 00:00:00', 'assets/fotos_perfil/user.png', 9900001499),
 (1500, 'SOFIA', 'ELENA', 'ROMAN', 'SILVA', 'Mujer', 'Cédula', '9900001500', '$2y$10$oDk8kMGiT2uhAwtluG.PUe92o./1MdRle1QaNVBbR8/aVy/SzfMvi', '2004-10-09', 0, 0, 0, 'Direccion de prueba', '', '', 'estudiante1500@example.invalid', 'estudiante1500@marianosamiego.edu.ec', '', '', '', '', '', '2026-01-01 00:00:00', 'assets/fotos_perfil/user.png', 9900001500),
 (1501, 'DANIEL', 'SAMUEL', 'SOTO', 'VELEZ', 'Hombre', 'Cédula', '9900001501', '$2y$10$oDk8kMGiT2uhAwtluG.PUe92o./1MdRle1QaNVBbR8/aVy/SzfMvi', '1999-04-24', 0, 0, 0, 'Direccion de prueba', '', '', 'estudiante1501@example.invalid', 'estudiante1501@marianosamiego.edu.ec', '', '', '', '', '', '2026-01-01 00:00:00', 'assets/fotos_perfil/user.png', 9900001501);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `inscripciones`
+--
+
+CREATE TABLE `inscripciones` (
+  `id_inscipcion` int(11) NOT NULL,
+  `nombre_1` varchar(50) NOT NULL,
+  `nombre_2` varchar(50) NOT NULL,
+  `apellido_1` varchar(50) NOT NULL,
+  `apellido_2` varchar(50) NOT NULL,
+  `genero` varchar(50) NOT NULL,
+  `tipo_documento` varchar(50) NOT NULL,
+  `numero_documento` varchar(50) NOT NULL,
+  `clave` varchar(200) NOT NULL,
+  `fecha_nacimento` date NOT NULL,
+  `id_pais` int(11) NOT NULL,
+  `id_provincia` int(11) NOT NULL,
+  `id_canton` int(10) NOT NULL,
+  `direccion` varchar(250) NOT NULL,
+  `telefono_fijo` varchar(20) NOT NULL,
+  `telefono_celular` varchar(30) NOT NULL,
+  `correo` varchar(64) NOT NULL,
+  `correo_institucional` varchar(250) NOT NULL,
+  `telefono_referencia` varchar(20) NOT NULL,
+  `nombre_referencia` varchar(50) NOT NULL,
+  `parentesco` varchar(50) NOT NULL,
+  `referencia_direccion` varchar(64) NOT NULL,
+  `celular_referencia` varchar(20) NOT NULL,
+  `dt` timestamp NOT NULL DEFAULT current_timestamp(),
+  `imagen` varchar(255) DEFAULT 'assets/fotos_perfil/user.png'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -9192,6 +9272,28 @@ INSERT INTO `notificaciones` (`id`, `tipo`, `descripcion`, `estado`, `id_usuario
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `pais`
+--
+
+CREATE TABLE `pais` (
+  `id_pais` int(11) NOT NULL,
+  `nombre_pais` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `pais`
+--
+
+INSERT INTO `pais` (`id_pais`, `nombre_pais`) VALUES
+(1, 'Ecuador'),
+(2, 'PERÚ'),
+(3, 'Colombia'),
+(4, 'Venezuela'),
+(5, 'ESTADOS UNIDOS DE AMERICA');
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `periodo`
 --
 
@@ -9240,6 +9342,164 @@ INSERT INTO `periodo_academico` (`id_periodoac`, `nombre_periac`, `orden`, `fl_p
 (19, 'ABRIL - SEPTIEMBRE 2026', 16, '2026-08-31', '2026-08-31', '2026-09-06', 'INACTIVO', 'ACTIVO', 1, '2026-03-01', '2026-09-30'),
 (20, 'OCTUBRE 2026 – MARZO 2027', 17, '2027-01-04', '2027-03-02', '2027-03-16', 'ACTIVO', 'INACTIVO', 1, NULL, NULL);
 
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `prematricula`
+--
+
+CREATE TABLE `prematricula` (
+  `id_prematricula` int(11) NOT NULL,
+  `id_inscripcion` int(11) NOT NULL,
+  `id_configuracion` int(11) NOT NULL,
+  `estado` enum('BORRADOR','ENVIADA','APROBADA','RECHAZADA','MATRICULADA') NOT NULL DEFAULT 'BORRADOR',
+  `fecha_creacion` timestamp NOT NULL DEFAULT current_timestamp(),
+  `fecha_envio` datetime DEFAULT NULL,
+  `fecha_revision` datetime DEFAULT NULL,
+  `revisado_por` varchar(100) DEFAULT NULL,
+  `observacion_admin` varchar(500) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `prematricula_asignaturas`
+--
+
+CREATE TABLE `prematricula_asignaturas` (
+  `id` int(11) NOT NULL,
+  `id_periodoac` int(11) NOT NULL,
+  `id_especialidad` int(11) NOT NULL,
+  `id_asignatura` int(11) NOT NULL,
+  `habilitado` tinyint(1) NOT NULL DEFAULT 0,
+  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `prematricula_configuracion`
+--
+
+CREATE TABLE `prematricula_configuracion` (
+  `id_configuracion` int(11) NOT NULL,
+  `id_periodoac` int(11) NOT NULL,
+  `id_especialidad` int(11) NOT NULL,
+  `fecha_inicio` datetime NOT NULL,
+  `fecha_fin` datetime NOT NULL,
+  `max_asignaturas` int(11) NOT NULL DEFAULT 8,
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  `estado_matricula` enum('ABIERTA','CERRADA') NOT NULL DEFAULT 'CERRADA'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `prematricula_detalle`
+--
+
+CREATE TABLE `prematricula_detalle` (
+  `id_detalle` int(11) NOT NULL,
+  `id_prematricula` int(11) NOT NULL,
+  `id_asignatura` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `prematricula_periodos`
+--
+
+CREATE TABLE `prematricula_periodos` (
+  `id` int(11) NOT NULL,
+  `id_periodoac` int(11) NOT NULL,
+  `id_especialidad` int(11) NOT NULL,
+  `id_periodo` int(11) NOT NULL,
+  `habilitado` tinyint(1) NOT NULL DEFAULT 0,
+  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `propiedades_extras`
+--
+
+CREATE TABLE `propiedades_extras` (
+  `id_propiedades_extras` int(10) NOT NULL,
+  `nombre` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `provincia`
+--
+
+CREATE TABLE `provincia` (
+  `id_provincia` int(10) NOT NULL,
+  `nombre` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `provincia`
+--
+
+INSERT INTO `provincia` (`id_provincia`, `nombre`) VALUES
+(1, 'Loja'),
+(2, 'Galápagos'),
+(3, 'Esmeraldas'),
+(4, 'Manabí'),
+(5, 'Los Rios'),
+(6, 'Santa Elena'),
+(7, 'Guayas'),
+(8, 'Santo Domingo de los Tsachilas'),
+(9, 'El Oro'),
+(10, 'Azuay'),
+(11, 'Bolivar'),
+(12, 'Cañar'),
+(13, 'Carchi'),
+(14, 'Cotopaxi'),
+(15, 'Chimborazo'),
+(16, 'Imbabura'),
+(17, 'Pichincha'),
+(18, 'Tungurahua'),
+(19, 'Morona Santiago'),
+(20, 'Napo'),
+(21, 'Orellana'),
+(22, 'Pastaza'),
+(23, 'Sucumbios'),
+(24, 'Zamora Chinchipe'),
+(25, 'Sullana'),
+(26, 'Orellana'),
+(27, 'Sin provincia'),
+(28, 'EL ORO');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `usuarios`
+--
+
+CREATE TABLE `usuarios` (
+  `id` int(10) NOT NULL,
+  `nombre` varchar(50) NOT NULL,
+  `Descripcion` varchar(250) NOT NULL,
+  `clave` varchar(255) NOT NULL,
+  `tipo` varchar(10) NOT NULL,
+  `token` varchar(255) DEFAULT NULL,
+  `status` varchar(2) NOT NULL DEFAULT '0',
+  `correo` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `usuarios`
+--
+
+INSERT INTO `usuarios` (`id`, `nombre`, `Descripcion`, `clave`, `tipo`, `token`, `status`, `correo`) VALUES
+(1, 'admin1', 'Admin1', '$2y$12$FgZRni5Yuh4tJKsXpgN9z.6IaTAVVcAghvNT5NK9dfm94MJ6nGX/u', 'ADMIN', NULL, '0', 'admin@ejemplo.com'),
+(2, 'admin2', 'Admin2', '$2y$12$FgZRni5Yuh4tJKsXpgN9z.6IaTAVVcAghvNT5NK9dfm94MJ6nGX/u', 'ADMIN', NULL, '0', 'admin2@ejemplo.com');
+
 --
 -- Índices para tablas volcadas
 --
@@ -9252,6 +9512,12 @@ ALTER TABLE `asignatura`
   ADD KEY `R_periodo` (`id_periodo`),
   ADD KEY `R_especialidad` (`id_especialidad`),
   ADD KEY `prerequisito` (`prerequisito`);
+
+--
+-- Indices de la tabla `cantones`
+--
+ALTER TABLE `cantones`
+  ADD PRIMARY KEY (`id_canton`);
 
 --
 -- Indices de la tabla `detalle_matricula`
@@ -9305,6 +9571,16 @@ ALTER TABLE `estudiante`
   ADD KEY `R_pais` (`id_pais`);
 
 --
+-- Indices de la tabla `inscripciones`
+--
+ALTER TABLE `inscripciones`
+  ADD PRIMARY KEY (`id_inscipcion`) USING BTREE,
+  ADD UNIQUE KEY `INDICES` (`numero_documento`) USING BTREE,
+  ADD KEY `R_canton` (`id_canton`) USING BTREE,
+  ADD KEY `R_pais` (`id_pais`) USING BTREE,
+  ADD KEY `id_provincia` (`id_provincia`);
+
+--
 -- Indices de la tabla `matricula`
 --
 ALTER TABLE `matricula`
@@ -9320,6 +9596,12 @@ ALTER TABLE `notificaciones`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indices de la tabla `pais`
+--
+ALTER TABLE `pais`
+  ADD PRIMARY KEY (`id_pais`);
+
+--
 -- Indices de la tabla `periodo`
 --
 ALTER TABLE `periodo`
@@ -9330,6 +9612,66 @@ ALTER TABLE `periodo`
 --
 ALTER TABLE `periodo_academico`
   ADD PRIMARY KEY (`id_periodoac`);
+
+--
+-- Indices de la tabla `prematricula`
+--
+ALTER TABLE `prematricula`
+  ADD PRIMARY KEY (`id_prematricula`),
+  ADD KEY `id_inscripcion` (`id_inscripcion`),
+  ADD KEY `id_configuracion` (`id_configuracion`);
+
+--
+-- Indices de la tabla `prematricula_asignaturas`
+--
+ALTER TABLE `prematricula_asignaturas`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_asignatura` (`id_asignatura`),
+  ADD KEY `id_especialidad` (`id_especialidad`),
+  ADD KEY `id_periodoac` (`id_periodoac`);
+
+--
+-- Indices de la tabla `prematricula_configuracion`
+--
+ALTER TABLE `prematricula_configuracion`
+  ADD PRIMARY KEY (`id_configuracion`),
+  ADD KEY `id_especialidad` (`id_especialidad`),
+  ADD KEY `id_periodoac` (`id_periodoac`);
+
+--
+-- Indices de la tabla `prematricula_detalle`
+--
+ALTER TABLE `prematricula_detalle`
+  ADD PRIMARY KEY (`id_detalle`),
+  ADD KEY `id_prematricula` (`id_prematricula`),
+  ADD KEY `id_asignatura` (`id_asignatura`);
+
+--
+-- Indices de la tabla `prematricula_periodos`
+--
+ALTER TABLE `prematricula_periodos`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_especialidad` (`id_especialidad`),
+  ADD KEY `id_periodo` (`id_periodo`),
+  ADD KEY `id_periodoac` (`id_periodoac`);
+
+--
+-- Indices de la tabla `propiedades_extras`
+--
+ALTER TABLE `propiedades_extras`
+  ADD PRIMARY KEY (`id_propiedades_extras`);
+
+--
+-- Indices de la tabla `provincia`
+--
+ALTER TABLE `provincia`
+  ADD PRIMARY KEY (`id_provincia`);
+
+--
+-- Indices de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -9372,6 +9714,12 @@ ALTER TABLE `estudiante`
   MODIFY `id_estudiante` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1502;
 
 --
+-- AUTO_INCREMENT de la tabla `inscripciones`
+--
+ALTER TABLE `inscripciones`
+  MODIFY `id_inscipcion` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT de la tabla `matricula`
 --
 ALTER TABLE `matricula`
@@ -9394,6 +9742,12 @@ ALTER TABLE `periodo`
 --
 ALTER TABLE `periodo_academico`
   MODIFY `id_periodoac` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Restricciones para tablas volcadas
@@ -9434,12 +9788,57 @@ ALTER TABLE `especialidad`
   ADD CONSTRAINT `fk_especialidad_id_docente` FOREIGN KEY (`id_docente`) REFERENCES `docente` (`id_docente`);
 
 --
+-- Filtros para la tabla `inscripciones`
+--
+ALTER TABLE `inscripciones`
+  ADD CONSTRAINT `inscripciones_ibfk_1` FOREIGN KEY (`id_canton`) REFERENCES `cantones` (`id_canton`),
+  ADD CONSTRAINT `inscripciones_ibfk_2` FOREIGN KEY (`id_pais`) REFERENCES `pais` (`id_pais`),
+  ADD CONSTRAINT `inscripciones_ibfk_3` FOREIGN KEY (`id_provincia`) REFERENCES `provincia` (`id_provincia`);
+
+--
 -- Filtros para la tabla `matricula`
 --
 ALTER TABLE `matricula`
   ADD CONSTRAINT `R_estudiante` FOREIGN KEY (`id_estudiante`) REFERENCES `estudiante` (`id_estudiante`) ON UPDATE NO ACTION,
   ADD CONSTRAINT `R_periodo_academico` FOREIGN KEY (`id_periodoac`) REFERENCES `periodo_academico` (`id_periodoac`),
   ADD CONSTRAINT `fk_matricula_id_especialidad` FOREIGN KEY (`id_especialidad`) REFERENCES `especialidad` (`id_especialidad`);
+
+--
+-- Filtros para la tabla `prematricula`
+--
+ALTER TABLE `prematricula`
+  ADD CONSTRAINT `prematricula_ibfk_1` FOREIGN KEY (`id_inscripcion`) REFERENCES `inscripciones` (`id_inscipcion`),
+  ADD CONSTRAINT `prematricula_ibfk_2` FOREIGN KEY (`id_configuracion`) REFERENCES `prematricula_configuracion` (`id_configuracion`);
+
+--
+-- Filtros para la tabla `prematricula_asignaturas`
+--
+ALTER TABLE `prematricula_asignaturas`
+  ADD CONSTRAINT `prematricula_asignaturas_ibfk_1` FOREIGN KEY (`id_asignatura`) REFERENCES `asignatura` (`id_asignatura`),
+  ADD CONSTRAINT `prematricula_asignaturas_ibfk_2` FOREIGN KEY (`id_especialidad`) REFERENCES `especialidad` (`id_especialidad`),
+  ADD CONSTRAINT `prematricula_asignaturas_ibfk_3` FOREIGN KEY (`id_periodoac`) REFERENCES `periodo_academico` (`id_periodoac`);
+
+--
+-- Filtros para la tabla `prematricula_configuracion`
+--
+ALTER TABLE `prematricula_configuracion`
+  ADD CONSTRAINT `prematricula_configuracion_ibfk_1` FOREIGN KEY (`id_especialidad`) REFERENCES `especialidad` (`id_especialidad`),
+  ADD CONSTRAINT `prematricula_configuracion_ibfk_2` FOREIGN KEY (`id_periodoac`) REFERENCES `periodo_academico` (`id_periodoac`);
+
+--
+-- Filtros para la tabla `prematricula_detalle`
+--
+ALTER TABLE `prematricula_detalle`
+  ADD CONSTRAINT `prematricula_detalle_ibfk_1` FOREIGN KEY (`id_prematricula`) REFERENCES `prematricula` (`id_prematricula`),
+  ADD CONSTRAINT `prematricula_detalle_ibfk_2` FOREIGN KEY (`id_asignatura`) REFERENCES `asignatura` (`id_asignatura`);
+
+--
+-- Filtros para la tabla `prematricula_periodos`
+--
+ALTER TABLE `prematricula_periodos`
+  ADD CONSTRAINT `prematricula_periodos_ibfk_1` FOREIGN KEY (`id_especialidad`) REFERENCES `especialidad` (`id_especialidad`),
+  ADD CONSTRAINT `prematricula_periodos_ibfk_2` FOREIGN KEY (`id_periodo`) REFERENCES `periodo` (`id_periodo`),
+  ADD CONSTRAINT `prematricula_periodos_ibfk_3` FOREIGN KEY (`id_periodoac`) REFERENCES `periodo_academico` (`id_periodoac`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
