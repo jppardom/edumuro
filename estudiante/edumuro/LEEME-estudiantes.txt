@@ -1,0 +1,21 @@
+EDUMURO - VISTAS DEL ESTUDIANTE
+
+Instalación: descomprime el ZIP en C:\xampp\htdocs\muro.
+En el portal estudiantil inicia sesión y selecciona Muros.
+
+estdiante-asignaturas.php: asignaturas de la matrícula vigente del periodo activo.
+muro.php: muros activos o cerrados de la asignación.
+ver-muro.php: tablero, modal de publicación, comentarios y reacciones.
+publicacion-formulario.php: editor de publicaciones propias.
+evaluacion.php: rúbrica y evaluación integral de la cuenta autenticada.
+
+Los controles de escritura siguen siendo demostrativos para la práctica.
+El acceso depende de la cuenta en sesión, la matrícula, asignación, paralelo
+y periodo académico activo. Los muros cerrados se pueden leer.
+Los borradores, muros archivados y eliminados quedan fuera del listado.
+Cada publicación visible tiene estado publicada; solo el autor estudiante
+puede abrir el editor de su publicación mientras el muro permite participar.
+
+Prueba: inicia sesión como estudiante de prueba, abre cada pantalla y cambia
+asignacion_id, muro_id o publicacion_id por IDs no autorizados. El servidor
+debe rechazar el acceso. Consulta la nota de un muro evaluado y uno pendiente.

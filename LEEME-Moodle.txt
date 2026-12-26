@@ -1,0 +1,19 @@
+EDUMURO — Compartir un muro en Moodle
+
+1. Importa instalar-muros-publicos.sql una sola vez en MariaDB.
+2. Copia los archivos del ZIP respetando las rutas del proyecto.
+3. Inicia sesión como docente. Abre un muro activo o cerrado y pulsa
+   Compartir en Moodle. Habilita el enlace cuando quieras hacerlo público.
+4. Copia el código iframe. En Moodle abre un recurso Página, cambia a
+   la edición HTML y pega el código. El servidor de EduMuro debe estar
+   accesible desde los navegadores de Moodle; usa HTTPS si Moodle usa HTTPS.
+   Si hay proxy o dominio externo, configura EDUMURO_PUBLIC_BASE_URL
+   con la URL base de la aplicación, por ejemplo https://servidor/muro.
+5. Revocar enlace público invalida ese enlace. Una nueva habilitación
+   genera otro token. Solo el docente propietario tiene estos controles.
+6. Las publicaciones aprobadas incluyen comentarios, conteos de todas
+   las reacciones y recursos. Los autores se muestran por rol.
+   Para servir adjuntos, ubica los archivos en ficheros/edumuro o
+   configura EDUMURO_ADJUNTOS_DIR con el directorio real de adjuntos.
+   Conserva las rutas de cada registro. Los enlaces de video/web abren
+   fuera de la vista. Los archivos faltantes se indican en la tarjeta.

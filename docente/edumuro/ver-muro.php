@@ -49,6 +49,9 @@ require __DIR__ . '/edumuro-inicio.php';
 
 <!-- Vista de esta pantalla -->
 <?php if (!$error): ?>
+    <div class="mb-3">
+        <a class="btn btn-primary-custom" href="<?= ruta('compartir.php', $contexto) ?>"><i class="fas fa-share-alt mr-1" aria-hidden="true"></i> Compartir en Moodle</a>
+    </div>
     <?php
     $porColumnas = $muro['disposicion'] === 'columnas';
     if ($porColumnas) {

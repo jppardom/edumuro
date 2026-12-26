@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS edumuro.muros_publicos (
+    muro_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+    token CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+    FOREIGN KEY (muro_id) REFERENCES edumuro.muros(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

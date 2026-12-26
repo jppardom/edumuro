@@ -112,7 +112,7 @@ require_once('cusuario.php');
                             <div class="features-icons-icon d-flex"><i class="bi-window m-auto text-primary"></i></div>
                             <h3>Gamificación</h3>
                             <p class="lead mb-0">Herramientas digitales para la evaluación</p>
-                            <a href="muro-estdiante-asignaturas.php?id_estudiante=<?php echo $_REQUEST['id_estudiante']; ?>" >
+                            <a href="edumuro/estudiante-asignaturas.php" >
                             Gamificación
                             </a>
 
